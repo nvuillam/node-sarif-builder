@@ -15,7 +15,7 @@
 
 Until today, every SAST tool (not exhaustive list available at <https://analysis-tools.dev/>) is using its own custom output format.
 
-In order to **unify SAST tools output format**, more and more tools and services are implementing [**SARIF format**](https://sarifweb.azurewebsites.net/) ([example](https://github.com/microsoft/sarif-tutorials/blob/main/samples/1-Introduction/simple-example.sarif))
+In order to **unify SAST tools output format**, more and more tools and services are implementing [**SARIF format**](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) ([example](https://github.com/microsoft/sarif-tutorials/blob/main/samples/1-Introduction/simple-example.sarif))
 
 SARIF logs can be:
 - **Uploaded to DevOps tools**, like [Github](https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning), [Azure DevOps](https://github.com/microsoft/sarif-azuredevops-extension) to show issues directly in their web UI <!-- markdown-link-check-disable-line -->
@@ -219,4 +219,4 @@ function fixCol(val) {
 
 ## Test
 
-You can confirm that your generated SARIF logs are valid on <https://sarifweb.azurewebsites.net/Validation>
+You can confirm that your generated SARIF logs are valid with the [NIST SARIF validator](https://samate.nist.gov/SARD/sarif-validator), or against the official [SARIF 2.1.0 JSON schema](https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json)

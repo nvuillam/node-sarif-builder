@@ -1,2 +1,4 @@
 nvuillam/*
 http://nicolas.vuillamy.fr/
+# npm blocks automated link checkers with 403
+^https://(www\.)?npmjs\.(org|com)/
