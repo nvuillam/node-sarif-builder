@@ -35,13 +35,17 @@ export class SarifResultBuilder {
       this.setLocationArtifactUri({ uri: options.fileUri });
     }
     if (options.startLine !== null && options.startLine !== undefined) {
-      // Initialize Region with default values with necessary
+      // Initialize Region with default values when necessary
       const region: Region = {
         startLine: options.startLine,
         startColumn: options.startColumn || 1,
         endLine: options.endLine || options.startLine,
-        endColumn: options.endColumn || 1,
       };
+      // SARIF: an omitted endColumn means "one past the last character of
+      // endLine", so only set it when the caller provides one.
+      if (options.endColumn !== null && options.endColumn !== undefined) {
+        region.endColumn = options.endColumn;
+      }
       // Check for invalid region values
       if (
         options.startLine === 0 ||
