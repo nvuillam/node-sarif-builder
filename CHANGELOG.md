@@ -3,6 +3,8 @@
 
 ## [Unreleased] Beta
 
+- Fix `SarifResultBuilder.initSimple`: do not default a missing `endColumn` to 1, which produced empty or inverted regions. An omitted `endColumn` now follows the SARIF default (end of `endLine`)
+
 ## [5.0.0] 2026-08-11
 
 - **Minimal npm dependencies for better security**: shrink the dependency footprint and patch 32 known vulnerabilities (1 critical) in transitive dev dependencies

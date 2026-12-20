@@ -83,7 +83,7 @@ test('Create SarifResultBuilder and use initSimple', () => {
   );
   assert.strictEqual(
     sarifResultBuilder.result.locations![0].physicalLocation!.region!.endColumn,
-    1,
+    undefined,
   );
 });
 
@@ -388,6 +388,32 @@ test('SarifResultBuilder initSimple sets explicit region fields', () => {
   assert.strictEqual(region.startColumn, 4);
   assert.strictEqual(region.endLine, 5);
   assert.strictEqual(region.endColumn, 6);
+});
+
+test('SarifResultBuilder initSimple omits endColumn when it is not provided', () => {
+  const regionFor = (init: { startColumn?: number; endLine?: number }) => {
+    const resultBuilder = new SarifResultBuilder();
+    resultBuilder.initSimple({
+      level: 'error',
+      messageText: 'Region defaults',
+      ruleId: 'RegionDefaults',
+      fileUri: 'a.ts',
+      startLine: 5,
+      ...init,
+    });
+    return resultBuilder.result.locations![0].physicalLocation!.region!;
+  };
+
+  // No end column before the start column on the same line
+  const sameLine = regionFor({ startColumn: 10 });
+  assert.strictEqual(sameLine.startColumn, 10);
+  assert.strictEqual(sameLine.endLine, 5);
+  assert.ok(!('endColumn' in sameLine));
+
+  // endLine is included up to its end
+  const multiLine = regionFor({ endLine: 7 });
+  assert.strictEqual(multiLine.endLine, 7);
+  assert.ok(!('endColumn' in multiLine));
 });
 
 function createInitSarifRunBuilder() {
