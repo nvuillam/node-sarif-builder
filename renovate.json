@@ -3,6 +3,7 @@
   "extends": ["config:base"],
   "minimumReleaseAge": "14 days",
   "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "minimumReleaseAge": null
   },
