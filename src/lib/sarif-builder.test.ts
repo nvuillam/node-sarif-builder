@@ -283,6 +283,33 @@ test('Generate SARIF file async', async () => {
   assert.strictEqual(existsSync(outputFile), true);
 });
 
+test('Complete run fields maps jar artifacts to Java', () => {
+  const sarifBuilder = new SarifBuilder();
+  const runBuilder = createInitSarifRunBuilder();
+
+  const rule = new SarifRuleBuilder();
+  rule.initSimple({
+    ruleId: 'RuleJar',
+    shortDescriptionText: 'Rule Jar short',
+  });
+  const result = new SarifResultBuilder();
+  result.initSimple({
+    level: 'warning',
+    messageText: 'Result in a jar',
+    ruleId: 'RuleJar',
+    fileUri: 'lib/app.jar',
+    startLine: 1,
+  });
+
+  runBuilder.addRule(rule);
+  runBuilder.addResult(result);
+  sarifBuilder.addRun(runBuilder);
+
+  const run = sarifBuilder.buildSarifOutput().runs[0];
+  assert.strictEqual(run.artifacts?.[0]?.location?.uri, 'lib/app.jar');
+  assert.strictEqual(run.artifacts?.[0]?.sourceLanguage, 'Java');
+});
+
 test('Complete run fields adds artifacts and sets indexes', () => {
   const sarifBuilder = new SarifBuilder();
   const runBuilder = createInitSarifRunBuilder();
