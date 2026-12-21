@@ -345,6 +345,7 @@ export const EXTENSIONS_LANGUAGES: Record<string, string> = {
   jade: 'Jade',
   j: 'Objective-J',
   java: 'Java',
+  jar: 'Java',
   jsp: 'Java Server Pages',
   js: 'JavaScript',
   _js: 'JavaScript',
