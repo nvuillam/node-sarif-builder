@@ -3,6 +3,8 @@
 
 ## [Unreleased] Beta
 
+## [5.0.1] 2026-12-21
+
 - Map the `jar` file extension to `Java` in `EXTENSIONS_LANGUAGES`, so artifacts with a `.jar` uri no longer get `sourceLanguage: "unknown"`
 - Fix `SarifResultBuilder.initSimple`: do not default a missing `endColumn` to 1, which produced empty or inverted regions. An omitted `endColumn` now follows the SARIF default (end of `endLine`)
 
