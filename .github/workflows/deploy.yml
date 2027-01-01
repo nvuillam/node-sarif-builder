@@ -41,7 +41,7 @@ jobs:
       - run: yarn config set version-git-tag false
       - run: ALPHAID=$(date '+%Y%m%d%H%M') && yarn version --prepatch --preid="alpha$ALPHAID"
       # Use npm for OIDC / npm Trusted Publishers
-      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on npmjs.com
+      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on the npm website
       - run: npm stage publish --tag alpha
 
   deploy_beta:
@@ -66,7 +66,7 @@ jobs:
       - run: yarn config set version-git-tag false
       - run: BETAID=$(date '+%Y%m%d%H%M') && yarn version --prepatch --preid="beta$BETAID"
       # Use npm for OIDC / npm Trusted Publishers
-      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on npmjs.com
+      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on the npm website
       - run: npm stage publish --tag beta
 
   deploy_release:
@@ -89,5 +89,5 @@ jobs:
 
       - run: yarn install --frozen-lockfile
       # Use npm for OIDC / npm Trusted Publishers
-      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on npmjs.com
+      # Staged on npm: the version is public only once a maintainer approves it with 2FA, in "Staged Packages" on the npm website
       - run: npm stage publish
